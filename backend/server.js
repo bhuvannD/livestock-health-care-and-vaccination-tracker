@@ -1,4 +1,6 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+dotenv.config({ path: '.env.development.local' });
+dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
@@ -113,7 +115,7 @@ app.patch('/api/feedback/:id', auth('admin'), async (req, res) => { // only repl
 
 app.use((e, req, res, next) => res.status(e.status || 400).json({ message: e.code === 11000 ? 'Already exists (duplicate)' : e.message }));
 
-await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/livestock');
+await mongoose.connect(process.env.MONGODB_URI || process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/livestock');
 await Feedback.init();
 if (!await User.exists({})) {
   const pw = await bcrypt.hash('Demo@1234', 10);
